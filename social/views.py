@@ -4,10 +4,9 @@ import urllib.parse
 from datetime import date, timedelta
 
 from django.contrib import messages
-from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
 from django.contrib.auth.password_validation import validate_password
-from django.contrib.auth.views import LoginView
+from django.contrib.auth.views import LoginView, redirect_to_login
 from django.core import signing
 from django.core.files.storage import default_storage
 from django.db import connection
@@ -53,9 +52,12 @@ def asset(r, key):
         raise Http404()
 
 
-@login_required
+def public_admin():
+    return os.getenv("PUBLIC_DASHBOARD_ADMIN") == "1"
+
+
 def preview(r, kind, i, index):
-    if not r.user.is_superuser:
+    if not public_admin() and not r.user.is_superuser:
         raise Http404()
     if kind == "media":
         name = get_object_or_404(Media, pk=i).original.name
@@ -86,9 +88,10 @@ pages = {
 }
 
 
-@login_required
 def screen(r, page="home", i=None):
-    owner = r.user.is_superuser
+    if not public_admin() and not r.user.is_authenticated:
+        return redirect_to_login(r.get_full_path())
+    owner = public_admin() or r.user.is_superuser
     if not owner and page != "upload":
         return redirect("/upload")
     if page not in [
@@ -113,13 +116,13 @@ def screen(r, page="home", i=None):
                 password = r.POST["password"]
                 validate_password(password)
                 User.objects.create_user(r.POST["username"], password=password)
-                log("Coach created", actor=r.user.username)
+                log("Coach created", actor=r.user.username or "public visitor")
             elif op == "toggle":
                 User.objects.filter(pk=r.POST["id"], is_superuser=False).update(
                     is_active=r.POST["active"] == "1"
                 )
             else:
-                act(op, r.POST, r.user.username, r.FILES)
+                act(op, r.POST, r.user.username or "public visitor", r.FILES)
             if op in ["pause", "resume"]:
                 return redirect("/")
             if op == "frequency":
@@ -165,6 +168,7 @@ def screen(r, page="home", i=None):
         return redirect("/connections")
     data = dict(
         page=page,
+        public_admin=public_admin(),
         pages=pages if owner else {},
         title=pages.get(page, page.title()),
         requests=recent("Footage")[:4],

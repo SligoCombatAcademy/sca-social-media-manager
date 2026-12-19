@@ -1,8 +1,8 @@
 {% extends "base.html" %}{% block body %}
 <aside><div class="identity"><b>SCA</b><div>Sligo Combat Academy<span>Social manager</span></div></div>
 <nav>{% for key,label in pages.items %}<a href="/{{key}}" class="{% if key == page %}selected{% endif %}"><i data-icon="{{key}}"></i>{{label}}</a>{% endfor %}</nav>
-<form method="post" action="/logout"><a href="/password">Change password</a> {% csrf_token %}<button>Sign out</button></form></aside>
-<main><div class="mobilemark"><b>SCA</b> SLIGO COMBAT ACADEMY</div><header><button id="menu" aria-label="Toggle navigation">☰</button><div class="grow"><small>SLIGO COMBAT ACADEMY</small><h1>{{title}}</h1></div>
+{% if request.user.is_authenticated %}<form method="post" action="/logout"><a href="/password">Change password</a> {% csrf_token %}<button>Sign out</button></form>{% endif %}</aside>
+<main>{% if public_admin %}<small>PUBLIC ADMIN ACCESS · Anyone can view, edit or delete media and change publishing settings.</small>{% endif %}<div class="mobilemark"><b>SCA</b> SLIGO COMBAT ACADEMY</div><header><button id="menu" aria-label="Toggle navigation">☰</button><div class="grow"><small>SLIGO COMBAT ACADEMY</small><h1>{{title}}</h1></div>
 {% if c %}<form method="post">{% csrf_token %}{% if c.paused %}<button name="op" value="resume" class="primary">▷ Resume agent</button>{% else %}<button name="op" value="pause" class="danger">Ⅱ Emergency pause</button>{% endif %}</form>{% endif %}</header>
 {% for msg in messages %}<p role="status">{{msg}}</p>{% endfor %}
 {% if page == 'home' %}

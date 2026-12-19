@@ -27,7 +27,7 @@ def upload(r):
     m = form.save(commit=False)
     m.size = f.size
     check(0 < m.size <= 1024**3, "Maximum 1 GB")
-    m.owner = r.user.username
+    m.owner = r.user.username or "public visitor"
     m.name = f.name[:180]
     hasher = hashlib.sha256()
     for chunk in f.chunks():

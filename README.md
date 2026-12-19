@@ -113,3 +113,7 @@ Back up PostgreSQL and private objects together, encrypt backups, retain keys se
 Inspect Agent activity for failed jobs. Check worker logs, FFmpeg, disk capacity, provider entitlements, bucket access and clock sync. Check Settings and monthly usage before retrying budget failures. For a stale campaign refresh the website snapshot and regenerate held manual content explicitly. For suspected compromise pause, disable live publishing, revoke provider access, rotate credentials, invalidate sessions and audit recent jobs.
 
 Remaining limitations include non-resumable uploads, a bounded library and calendar result list, no automated semantic background segmentation, sampled highlights, no direct video-model dependency, no native Story interaction controls and no proven provider delivery. Model review reduces factual risk but does not guarantee correctness. Owner-entered copy relies on owner verification. Optimisation uses a conservative format rule and experiments, without a causal conversion model. No real-world audience or registration outcomes were measured.
+
+## Public dashboard switch
+
+PUBLIC_DASHBOARD_ADMIN=1 on web gives all visitors admin access, including media deletion and publishing settings. Clear this variable and redeploy to restore sign-in. API and webhook credentials remain required. Avoid sensitive uploads and live credentials while public.

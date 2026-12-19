@@ -452,3 +452,17 @@ class Workflows(TestCase):
         support_reels()
         support_reels()
         self.assertEqual(Post.objects.filter(format="Story").count(), 1)
+
+    @patch.dict(os.environ, PUBLIC_DASHBOARD_ADMIN="1")
+    def test_public_dashboard(self):
+        self.client.logout()
+        self.assertContains(self.client.get("/"), "PUBLIC ADMIN ACCESS")
+        self.assertEqual(self.client.get("/settings").status_code, 200)
+        self.client.post("/", {"op": "pause"})
+        self.assertTrue(Control.get().paused)
+        self.assertEqual(
+            self.client.post(
+                "/api/dashboard", {}, content_type="application/json"
+            ).status_code,
+            401,
+        )
