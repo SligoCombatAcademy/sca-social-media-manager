@@ -1,0 +1,1 @@
+<a class="row post" href="/post/{{p.id}}">{% if p.files %}<img src="/preview/post/{{p.id}}/{% if p.format == 'Reel' %}1{% else %}0{% endif %}" alt="">{% else %}<i data-icon="{{p.format}}"></i>{% endif %}<div class="grow"><strong>{{p.hook|default:p.format}}</strong><div>{{p.at|date:"D, j M · H:i"}} · {{p.format}} {{p.campaign|default:""}}</div></div><em>{{p.state}}</em></a>

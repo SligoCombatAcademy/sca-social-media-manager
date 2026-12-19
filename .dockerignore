@@ -1,0 +1,10 @@
+.venv
+.env*
+*.sqlite3*
+__pycache__
+.ruff_cache
+assets
+private
+.local*
+.git
+*.md

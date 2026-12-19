@@ -1,0 +1,1 @@
+{% if m.kind == 'video' %}<video controls playsinline preload="metadata" src="/preview/media/{{m.id}}/0"></video>{% elif m.kind == 'audio' %}<audio controls src="/preview/media/{{m.id}}/0"></audio>{% else %}<img loading="lazy" src="/preview/media/{{m.id}}/0" alt="{{m.name}}">{% endif %}

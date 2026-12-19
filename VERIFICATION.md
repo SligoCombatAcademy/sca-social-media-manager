@@ -1,0 +1,12 @@
+# Verification scope
+
+Local evidence only. No live account, Railway resource or production bucket was used. The existing website was inspected read-only. No private member media was used.
+
+- Local PostgreSQL 16, all three migrations applied. Django tests create a separate ephemeral database. The suite uses real authentication, forms, time-zone planning, permission checks, transactions, jobs, filesystem storage, Pillow, FFmpeg and ffprobe.
+- Real JPEG, carousel, educational headings and H.264/AAC cover renders. A second check created an independent database job for two synthetic test patterns, started the worker and reopened the 6.776-second vertical result from a new process. The sample is synthetic.
+- Instagram OAuth, publish responses, reconciliation, website HTTP acknowledgements and Grok responses are simulated. No live speech, research, performance claims, Grok Bot connection, registration feed, billing or publication.
+- Gunicorn returned HTTP success for /health. Playwright drove Chromium at 390 × 844 through sign-in, a frequency increment and mode change, checked for horizontal overflow on the principal routes and captured desktop at 1340 × 900. Screenshots show disposable test data. This does not test physical Safari, mobile network interruptions or the camera roll.
+- Docker verification used host-downloaded pinned wheels for pip because the proxy certificate was not trusted inside Docker. The final test stage used the built base with updated application code, no network and the non-root runtime user. It passed 28 tests on SQLite. The standalone Dockerfile uses normal pip against the deployment environment. The production-only email backend check was corrected afterwards, with no email features enabled.
+- Django deployment checks were run using placeholder configuration. Two optional HTTPS warnings remain for HSTS subdomains and browser preload. Both are domain-level decisions. Enable them only after establishing permanent HTTPS coverage. No preload submission was made.
+- Python lint and formatting, JS syntax, static collection and migration drift checks passed. This project uses no TypeScript.
+- Before going live test the final production image, private storage, backups, large uploads, provider permissions, signed URL access, worker restarts and all external contracts in the target environment. Review spending controls and independent factual and safeguarding checks with the owner.

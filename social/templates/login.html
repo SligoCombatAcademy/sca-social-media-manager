@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block body %}<div class="login"><div class="identity"><b>SCA</b>Sligo Combat Academy</div><article><small>SOCIAL MEDIA MANAGER</small><h1>Sign in</h1><form method="post">{% csrf_token %}{{form.as_div}}<button class="primary">Sign in →</button></form></article></div>{% endblock %}
